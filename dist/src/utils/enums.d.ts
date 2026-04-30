@@ -1,0 +1,182 @@
+export declare enum UserRole {
+    ADMIN = "ADMIN",
+    FORMATEUR = "FORMATEUR",
+    APPRENANT = "APPRENANT",
+    RESPONSABLE_DOMAINE = "RESPONSABLE_DOMAINE"
+}
+export declare enum UserStatus {
+    ACTIVE = "ACTIVE",
+    INACTIVE = "INACTIVE",
+    SUSPENDED = "SUSPENDED",
+    GRADUATED = "GRADUATED"
+}
+export declare enum LearningMode {
+    ONLINE = "ONLINE",
+    IN_PERSON = "IN_PERSON",
+    HYBRID = "HYBRID"
+}
+export declare enum EnrollmentType {
+    ONLINE_ONLY = "ONLINE_ONLY",
+    IN_PERSON_ONLY = "IN_PERSON_ONLY",
+    HYBRID = "HYBRID"
+}
+export declare enum DomainStatus {
+    ACTIVE = "ACTIVE",
+    ARCHIVED = "ARCHIVED",
+    COMING_SOON = "COMING_SOON",
+    FULL = "FULL"
+}
+export declare enum CourseStatus {
+    DRAFT = "DRAFT",
+    PUBLISHED = "PUBLISHED",
+    ARCHIVED = "ARCHIVED",
+    SCHEDULED = "SCHEDULED"
+}
+export declare enum LessonContentType {
+    VIDEO = "VIDEO",
+    ARTICLE = "ARTICLE",
+    QUIZ = "QUIZ",
+    RESOURCE = "RESOURCE",
+    ASSIGNMENT = "ASSIGNMENT",
+    LIVE_SESSION = "LIVE_SESSION",
+    PRESENTIEL_SESSION = "PRESENTIEL_SESSION",
+    STUDY_CASE = "STUDY_CASE",
+    INTERNSHIP = "INTERNSHIP"
+}
+export declare enum LessonStatus {
+    DRAFT = "DRAFT",
+    PUBLISHED = "PUBLISHED"
+}
+export declare enum QuestionType {
+    MULTIPLE_CHOICE = "MULTIPLE_CHOICE",
+    TRUE_FALSE = "TRUE_FALSE",
+    SHORT_TEXT = "SHORT_TEXT",
+    MATCHING = "MATCHING",
+    FILE_UPLOAD = "FILE_UPLOAD",
+    ORAL = "ORAL"
+}
+export declare enum EnrollmentStatus {
+    PENDING_PAYMENT = "PENDING_PAYMENT",
+    ACTIVE = "ACTIVE",
+    COMPLETED = "COMPLETED",
+    SUSPENDED = "SUSPENDED",
+    CANCELED = "CANCELED",
+    GRADUATED = "GRADUATED",
+    DROPPED_OUT = "DROPPED_OUT"
+}
+export declare enum PaymentStatus {
+    PENDING = "PENDING",
+    COMPLETED = "COMPLETED",
+    FAILED = "FAILED",
+    REFUNDED = "REFUNDED",
+    PARTIAL = "PARTIAL"
+}
+export declare enum PaymentMethod {
+    STRIPE = "STRIPE",
+    WAVE = "WAVE",
+    PAYTECK = "PAYTECK",
+    BANK_TRANSFER = "BANK_TRANSFER",
+    CASH = "CASH",
+    INSTALLMENT = "INSTALLMENT"
+}
+export declare enum SubmissionStatus {
+    PENDING = "PENDING",
+    SUBMITTED = "SUBMITTED",
+    GRADED = "GRADED",
+    REJECTED = "REJECTED",
+    RESUBMIT = "RESUBMIT",
+    LATE = "LATE"
+}
+export declare enum CertificateStatus {
+    ISSUED = "ISSUED",
+    REVOKED = "REVOKED",
+    PENDING = "PENDING"
+}
+export declare enum CertificateType {
+    COMPLETION = "COMPLETION",
+    SUCCESS = "SUCCESS",
+    EXCELLENCE = "EXCELLENCE",
+    INTERNSHIP = "INTERNSHIP",
+    PARTICIPATION = "PARTICIPATION"
+}
+export declare enum NotificationType {
+    COURSE_ENROLLED = "COURSE_ENROLLED",
+    PAYMENT_COMPLETED = "PAYMENT_COMPLETED",
+    PAYMENT_REMINDER = "PAYMENT_REMINDER",
+    ASSIGNMENT_SUBMITTED = "ASSIGNMENT_SUBMITTED",
+    ASSIGNMENT_GRADED = "ASSIGNMENT_GRADED",
+    ASSIGNMENT_REJECTED = "ASSIGNMENT_REJECTED",
+    QUIZ_COMPLETED = "QUIZ_COMPLETED",
+    QUIZ_FAILED = "QUIZ_FAILED",
+    DEADLINE_REMINDER = "DEADLINE_REMINDER",
+    COURSE_ANNOUNCEMENT = "COURSE_ANNOUNCEMENT",
+    NEW_LESSON_AVAILABLE = "NEW_LESSON_AVAILABLE",
+    SESSION_SCHEDULED = "SESSION_SCHEDULED",
+    FORUM_REPLY = "FORUM_REPLY",
+    FORUM_UPVOTE = "FORUM_UPVOTE",
+    FORUM_POST_APPROVED = "FORUM_POST_APPROVED",
+    CHAT_MESSAGE = "CHAT_MESSAGE",
+    CERTIFICATE_ISSUED = "CERTIFICATE_ISSUED",
+    CERTIFICATE_READY = "CERTIFICATE_READY",
+    CERTIFICATE_REVOKED = "CERTIFICATE_REVOKED",
+    INTERNSHIP_ASSIGNED = "INTERNSHIP_ASSIGNED",
+    INTERNSHIP_VALIDATED = "INTERNSHIP_VALIDATED",
+    ACCOUNT_ACTIVATED = "ACCOUNT_ACTIVATED",
+    ACCOUNT_SUSPENDED = "ACCOUNT_SUSPENDED",
+    PASSWORD_CHANGED = "PASSWORD_CHANGED",
+    SYSTEM = "SYSTEM",
+    WEEKLY_PROGRESS_REPORT = "WEEKLY_PROGRESS_REPORT"
+}
+export declare enum SessionType {
+    WEBINAIRE = "WEBINAIRE",
+    PRESENTIEL = "PRESENTIEL",
+    SOUTENANCE = "SOUTENANCE",
+    TUTORAT = "TUTORAT"
+}
+export declare enum ForumCategory {
+    GENERAL = "GENERAL",
+    COURSE_HELP = "COURSE_HELP",
+    CAREER = "CAREER",
+    STAGE = "STAGE",
+    TECHNICAL = "TECHNICAL",
+    OFF_TOPIC = "OFF_TOPIC"
+}
+export declare enum AcademicLevel {
+    BAC = "BAC",
+    BAC_PLUS_1 = "BAC+1",
+    BAC_PLUS_2 = "BAC+2",
+    BAC_PLUS_3 = "BAC+3",
+    BAC_PLUS_4 = "BAC+4",
+    BAC_PLUS_5 = "BAC+5",
+    MASTER = "MASTER",
+    DOCTORATE = "DOCTORATE",
+    OTHER = "OTHER"
+}
+export declare enum ProfessionalSector {
+    COMMERCE = "COMMERCE",
+    INFORMATIQUE = "INFORMATIQUE",
+    FINANCE = "FINANCE",
+    MARKETING = "MARKETING",
+    LOGISTIQUE = "LOGISTIQUE",
+    RESSOURCES_HUMAINES = "RH",
+    INDUSTRIE = "INDUSTRIE",
+    SANTE = "SANTE",
+    EDUCATION = "EDUCATION",
+    AUTRE = "AUTRE"
+}
+export declare enum PromoCodeType {
+    PERCENTAGE = "PERCENTAGE",
+    FIXED = "FIXED"
+}
+export declare enum TicketPriority {
+    LOW = "LOW",
+    MEDIUM = "MEDIUM",
+    HIGH = "HIGH",
+    URGENT = "URGENT"
+}
+export declare enum TicketStatus {
+    OPEN = "OPEN",
+    IN_PROGRESS = "IN_PROGRESS",
+    RESOLVED = "RESOLVED",
+    CLOSED = "CLOSED"
+}

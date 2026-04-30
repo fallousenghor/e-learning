@@ -1,0 +1,33 @@
+import { Repository } from 'typeorm';
+import { Enrollment } from '../../database/entities/enrollment.entity';
+import { Payment } from '../../database/entities/payment.entity';
+import { User } from '../../database/entities/user.entity';
+import { Domain } from '../../database/entities/domain.entity';
+import { Course } from '../../database/entities/course.entity';
+import { Progress } from '../../database/entities/progress.entity';
+import { Submission } from '../../database/entities/submission.entity';
+import { Certificate } from '../../database/entities/certificate.entity';
+import { Quiz } from '../../database/entities/quiz.entity';
+import { ForumPost } from '../../database/entities/forum-post.entity';
+export declare class AnalyticsService {
+    private enrollmentRepository;
+    private paymentRepository;
+    private userRepository;
+    private domainRepository;
+    private courseRepository;
+    private progressRepository;
+    private submissionRepository;
+    private certificateRepository;
+    private quizRepository;
+    private forumRepository;
+    constructor(enrollmentRepository: Repository<Enrollment>, paymentRepository: Repository<Payment>, userRepository: Repository<User>, domainRepository: Repository<Domain>, courseRepository: Repository<Course>, progressRepository: Repository<Progress>, submissionRepository: Repository<Submission>, certificateRepository: Repository<Certificate>, quizRepository: Repository<Quiz>, forumRepository: Repository<ForumPost>);
+    getDashboardKPIs(): Promise<any>;
+    getRevenueAnalytics(period?: 'daily' | 'weekly' | 'monthly'): Promise<any>;
+    getRevenueByDomain(): Promise<any>;
+    getUserGrowth(period?: 'daily' | 'weekly' | 'monthly'): Promise<any>;
+    getCourseCompletionRates(): Promise<any>;
+    getQuizPerformance(domainId?: string): Promise<any>;
+    getStudentProgressByDomain(domainId: string): Promise<any>;
+    getFormateurStats(formateurId: string): Promise<any>;
+    getForumActivity(): Promise<any>;
+}

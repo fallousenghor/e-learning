@@ -1,0 +1,33 @@
+import { OnModuleInit } from '@nestjs/common';
+import { Counter, Gauge, Histogram } from 'prom-client';
+export declare class MetricsService implements OnModuleInit {
+    private readonly registry;
+    httpRequestsTotal: Counter;
+    httpRequestsInFlight: Gauge;
+    httpRequestDuration: Histogram;
+    userRegistrationsTotal: Counter;
+    enrollmentsTotal: Counter;
+    quizSubmissionsTotal: Counter;
+    certificatesIssuedTotal: Counter;
+    paymentsTotal: Counter;
+    activeUsers: Gauge;
+    activeConnections: Gauge;
+    databaseQueryDuration: Histogram;
+    cacheHits: Counter;
+    cacheMisses: Counter;
+    constructor();
+    onModuleInit(): Promise<void>;
+    private collectDefaultMetrics;
+    getMetrics(): Promise<string>;
+    getMetricsAsJson(): Promise<import("prom-client").MetricObjectWithValues<import("prom-client").MetricValue<string>>[]>;
+    incrementUserRegistration(role: string): void;
+    incrementEnrollment(domain: string): void;
+    recordQuizSubmission(quizId: string, passed: boolean): void;
+    issueCertificate(domain: string): void;
+    recordPayment(status: string, method: string): void;
+    recordCacheHit(): void;
+    recordCacheMiss(): void;
+    setActiveUsers(count: number): void;
+    setActiveConnections(count: number): void;
+    observeDatabaseQuery(duration: number): void;
+}

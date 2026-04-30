@@ -1,0 +1,16 @@
+export { User } from './user.entity';
+export { Domain } from './domain.entity';
+export { Enrollment } from './enrollment.entity';
+export { Course } from './course.entity';
+export { Lesson } from './lesson.entity';
+export { Quiz } from './quiz.entity';
+export { Question } from './question.entity';
+export { Submission } from './submission.entity';
+export { Progress } from './progress.entity';
+export { Certificate } from './certificate.entity';
+export { Payment } from './payment.entity';
+export { ForumPost } from './forum-post.entity';
+export { ForumReply } from './forum-reply.entity';
+export { ChatMessage } from './chat-message.entity';
+export { Notification } from './notification.entity';
+export { BaseEntityClass } from './base.entity';
