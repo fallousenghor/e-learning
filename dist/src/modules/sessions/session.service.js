@@ -149,8 +149,15 @@ let SessionService = class SessionService {
         const isPast = session.endAt < now;
         const type = session.isRecorded && isPast ? 'replay' : 'live';
         const formationName = session.domain?.name || session.course?.domain?.name || 'N/A';
-        const dateStr = start.toISOString().split('T')[0];
-        const timeStr = start.toISOString().slice(11, 16);
+        const dateStr = [
+            start.getFullYear(),
+            String(start.getMonth() + 1).padStart(2, '0'),
+            String(start.getDate()).padStart(2, '0'),
+        ].join('-');
+        const timeStr = [
+            String(start.getHours()).padStart(2, '0'),
+            String(start.getMinutes()).padStart(2, '0'),
+        ].join(':');
         return {
             id: session.id,
             title: session.title,

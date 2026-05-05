@@ -7,7 +7,7 @@ import { Certificate } from '../../database/entities/certificate.entity';
 import { Session } from '../../database/entities/session.entity';
 import { Domain } from '../../database/entities/domain.entity';
 import { QuizAttempt } from '../../database/entities/quiz-attempt.entity';
-import { UserRole, EnrollmentStatus, UserStatus, SessionType, CertificateStatus } from '../../utils/enums';
+import { UserRole, EnrollmentStatus, UserStatus, CertificateStatus } from '../../utils/enums';
 
 export interface DashboardOverviewDto {
   totalUsers: number;
@@ -69,6 +69,13 @@ export class ReportsService {
     @InjectRepository(QuizAttempt)
     private quizAttemptRepository: Repository<QuizAttempt>,
   ) {}
+
+  private isCompletedEnrollment(status?: EnrollmentStatus): boolean {
+    return (
+      status === EnrollmentStatus.COMPLETED ||
+      status === EnrollmentStatus.GRADUATED
+    );
+  }
 
   /**
    * Get overall dashboard statistics
@@ -163,7 +170,10 @@ export class ReportsService {
 
     for (const domain of domains) {
       const enrollments = domain.enrollments || [];
-      const certificates = domain.certificates || [];
+      const certificates =
+        domain.certificates?.filter(
+          (certificate) => certificate.status === CertificateStatus.ISSUED,
+        ) || [];
 
       // Calculate average progress
       let totalProgress = 0;
@@ -171,7 +181,7 @@ export class ReportsService {
 
       for (const enrollment of enrollments) {
         totalProgress += enrollment.progress || 0;
-        if (enrollment.status === EnrollmentStatus.COMPLETED) {
+        if (this.isCompletedEnrollment(enrollment.status)) {
           completedCount++;
         }
       }
@@ -218,7 +228,10 @@ export class ReportsService {
 
     for (const student of students) {
       const enrollments = student.enrollments || [];
-      const certificates = student.certificates || [];
+      const certificates =
+        student.certificates?.filter(
+          (certificate) => certificate.status === CertificateStatus.ISSUED,
+        ) || [];
       let totalQuizScore = 0;
       const quizAttempts = await this.quizAttemptRepository.find({
         where: { user: { id: student.id } },
@@ -234,7 +247,7 @@ export class ReportsService {
       // Calculate completion rate
       let completedCount = 0;
       for (const enrollment of enrollments) {
-        if (enrollment.status === EnrollmentStatus.COMPLETED) {
+        if (this.isCompletedEnrollment(enrollment.status)) {
           completedCount++;
         }
       }
@@ -264,26 +277,21 @@ export class ReportsService {
    * Get statistics for sessions
    */
   async getSessionStats(): Promise<SessionStatsDto> {
-    const totalSessions = await this.sessionRepository.count();
-
     const now = new Date();
-    const upcomingSessions = await this.sessionRepository.count({
-      where: {
-        startAt: MoreThanOrEqual(now),
-      },
-    });
-
+    const sessions = await this.sessionRepository.find();
+    const totalSessions = sessions.length;
+    const upcomingSessions = sessions.filter(
+      (session) => session.startAt >= now,
+    ).length;
     const pastSessions = totalSessions - upcomingSessions;
-
-    const liveCount = await this.sessionRepository.count({
-      where: { sessionType: SessionType.WEBINAIRE },
-    });
-
-    const replayCount = await this.sessionRepository.count({ where: { isRecorded: true } });
-
-    // Total attendees is trickier - would need relations to participants
-    // For now, returning 0
-    const totalAttendees = 0;
+    const replayCount = sessions.filter(
+      (session) => session.isRecorded && session.endAt < now,
+    ).length;
+    const liveCount = totalSessions - replayCount;
+    const totalAttendees = sessions.reduce(
+      (sum, session) => sum + (session.currentParticipants || 0),
+      0,
+    );
 
     return {
       totalSessions,

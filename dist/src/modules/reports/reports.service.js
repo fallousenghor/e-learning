@@ -38,6 +38,10 @@ let ReportsService = class ReportsService {
         this.domainRepository = domainRepository;
         this.quizAttemptRepository = quizAttemptRepository;
     }
+    isCompletedEnrollment(status) {
+        return (status === enums_1.EnrollmentStatus.COMPLETED ||
+            status === enums_1.EnrollmentStatus.GRADUATED);
+    }
     async getDashboardOverview() {
         const totalStudents = await this.userRepository.count({
             where: { role: enums_1.UserRole.APPRENANT },
@@ -105,12 +109,12 @@ let ReportsService = class ReportsService {
         const stats = [];
         for (const domain of domains) {
             const enrollments = domain.enrollments || [];
-            const certificates = domain.certificates || [];
+            const certificates = domain.certificates?.filter((certificate) => certificate.status === enums_1.CertificateStatus.ISSUED) || [];
             let totalProgress = 0;
             let completedCount = 0;
             for (const enrollment of enrollments) {
                 totalProgress += enrollment.progress || 0;
-                if (enrollment.status === enums_1.EnrollmentStatus.COMPLETED) {
+                if (this.isCompletedEnrollment(enrollment.status)) {
                     completedCount++;
                 }
             }
@@ -143,7 +147,7 @@ let ReportsService = class ReportsService {
         const stats = [];
         for (const student of students) {
             const enrollments = student.enrollments || [];
-            const certificates = student.certificates || [];
+            const certificates = student.certificates?.filter((certificate) => certificate.status === enums_1.CertificateStatus.ISSUED) || [];
             let totalQuizScore = 0;
             const quizAttempts = await this.quizAttemptRepository.find({
                 where: { user: { id: student.id } },
@@ -154,7 +158,7 @@ let ReportsService = class ReportsService {
             }
             let completedCount = 0;
             for (const enrollment of enrollments) {
-                if (enrollment.status === enums_1.EnrollmentStatus.COMPLETED) {
+                if (this.isCompletedEnrollment(enrollment.status)) {
                     completedCount++;
                 }
             }
@@ -176,19 +180,14 @@ let ReportsService = class ReportsService {
         return stats;
     }
     async getSessionStats() {
-        const totalSessions = await this.sessionRepository.count();
         const now = new Date();
-        const upcomingSessions = await this.sessionRepository.count({
-            where: {
-                startAt: (0, typeorm_2.MoreThanOrEqual)(now),
-            },
-        });
+        const sessions = await this.sessionRepository.find();
+        const totalSessions = sessions.length;
+        const upcomingSessions = sessions.filter((session) => session.startAt >= now).length;
         const pastSessions = totalSessions - upcomingSessions;
-        const liveCount = await this.sessionRepository.count({
-            where: { sessionType: enums_1.SessionType.WEBINAIRE },
-        });
-        const replayCount = await this.sessionRepository.count({ where: { isRecorded: true } });
-        const totalAttendees = 0;
+        const replayCount = sessions.filter((session) => session.isRecorded && session.endAt < now).length;
+        const liveCount = totalSessions - replayCount;
+        const totalAttendees = sessions.reduce((sum, session) => sum + (session.currentParticipants || 0), 0);
         return {
             totalSessions,
             upcomingSessions,

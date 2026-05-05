@@ -53,6 +53,7 @@ export declare class ReportsService {
     private domainRepository;
     private quizAttemptRepository;
     constructor(userRepository: Repository<User>, enrollmentRepository: Repository<Enrollment>, certificateRepository: Repository<Certificate>, sessionRepository: Repository<Session>, domainRepository: Repository<Domain>, quizAttemptRepository: Repository<QuizAttempt>);
+    private isCompletedEnrollment;
     getDashboardOverview(): Promise<DashboardOverviewDto>;
     getFormationStats(): Promise<FormationStatsDto[]>;
     getStudentStats(): Promise<StudentStatsDto[]>;

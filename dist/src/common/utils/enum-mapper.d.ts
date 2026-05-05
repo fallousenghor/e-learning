@@ -1,4 +1,4 @@
-import { UserRole, UserStatus } from "src/utils/enums";
+import { UserRole, UserStatus } from "../../utils/enums";
 export declare class EnumMapper {
     static mapUserRole(backendRole: UserRole | string): 'admin' | 'professor' | 'student';
     static mapUserStatus(backendStatus: UserStatus | string): 'active' | 'inactive';

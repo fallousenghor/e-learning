@@ -22,6 +22,7 @@ const passport_1 = require("@nestjs/passport");
 const roles_guard_1 = require("../../common/guards/roles.guard");
 const public_decorator_1 = require("../../common/decorators/public.decorator");
 const current_user_decorator_1 = require("../../common/decorators/current-user.decorator");
+const render_certificate_dto_1 = require("./dto/render-certificate.dto");
 let CertificateController = class CertificateController {
     certificateService;
     constructor(certificateService) {
@@ -42,6 +43,18 @@ let CertificateController = class CertificateController {
     }
     async findByUserLegacy(userId) {
         return this.certificateService.findByUser(userId);
+    }
+    async previewRenderedCertificate(payload) {
+        return this.certificateService.previewCertificateFromPayload(payload);
+    }
+    async downloadRenderedCertificate(payload, res) {
+        const pdfBuffer = await this.certificateService.downloadCertificateFromPayload(payload);
+        res.set({
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': `attachment; filename="certificate-${payload.certificateNumber || 'preview'}.pdf"`,
+            'Content-Length': pdfBuffer.length,
+        });
+        res.send(pdfBuffer);
     }
     async findOne(id, currentUserId, currentUserRole) {
         return this.certificateService.findOneForUser(id, currentUserId, currentUserRole);
@@ -97,6 +110,25 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], CertificateController.prototype, "findByUserLegacy", null);
+__decorate([
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
+    (0, common_1.Post)('render/preview'),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [render_certificate_dto_1.RenderCertificateDto]),
+    __metadata("design:returntype", Promise)
+], CertificateController.prototype, "previewRenderedCertificate", null);
+__decorate([
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
+    (0, common_1.Post)('render/download'),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Res)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [render_certificate_dto_1.RenderCertificateDto, Object]),
+    __metadata("design:returntype", Promise)
+], CertificateController.prototype, "downloadRenderedCertificate", null);
 __decorate([
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),

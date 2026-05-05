@@ -5,6 +5,7 @@ import { CertificateType, UserRole } from '../../utils/enums';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { NotificationService } from '../notifications/notification.service';
 import { CertificateItemDto } from './dto/certificate-item.dto';
+import { RenderCertificateDto } from './dto/render-certificate.dto';
 export declare class CertificateService {
     private certificateRepository;
     private enrollmentRepository;
@@ -24,6 +25,13 @@ export declare class CertificateService {
     }>;
     revoke(id: string): Promise<void>;
     downloadCertificate(id: string): Promise<Buffer>;
-    generateCertificatePDF(certificate: Certificate): Buffer;
+    previewCertificateFromPayload(payload: RenderCertificateDto): Promise<{
+        html: string;
+        fileName: string;
+    }>;
+    downloadCertificateFromPayload(payload: RenderCertificateDto): Promise<Buffer>;
+    generateCertificatePDF(certificate: Certificate): Promise<Buffer>;
+    private generateCertificatePdfFromTemplate;
     generateCertificateHTML(certificate: Certificate): string;
+    private renderCertificateHtml;
 }

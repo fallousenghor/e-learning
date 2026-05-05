@@ -7,6 +7,7 @@ import {
   Query,
   Res,
   ForbiddenException,
+  Body,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiParam } from '@nestjs/swagger';
 import { CertificateService } from './certificate.service';
@@ -17,6 +18,7 @@ import { RolesGuard } from '../../common/guards/roles.guard';
 import { Public } from '../../common/decorators/public.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Response } from 'express';
+import { RenderCertificateDto } from './dto/render-certificate.dto';
 
 @ApiTags('certificates')
 @Controller('certificates')
@@ -58,6 +60,32 @@ export class CertificateController {
   @Get('user/:userId')
   async findByUserLegacy(@Param('userId') userId: string) {
     return this.certificateService.findByUser(userId);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard('jwt'))
+  @Post('render/preview')
+  async previewRenderedCertificate(@Body() payload: RenderCertificateDto) {
+    return this.certificateService.previewCertificateFromPayload(payload);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard('jwt'))
+  @Post('render/download')
+  async downloadRenderedCertificate(
+    @Body() payload: RenderCertificateDto,
+    @Res() res: Response,
+  ) {
+    const pdfBuffer =
+      await this.certificateService.downloadCertificateFromPayload(payload);
+
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="certificate-${payload.certificateNumber || 'preview'}.pdf"`,
+      'Content-Length': pdfBuffer.length,
+    });
+
+    res.send(pdfBuffer);
   }
 
   @ApiBearerAuth()
